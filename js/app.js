@@ -134,7 +134,7 @@
 
   function fillDefaultMenu() {
     tocSheetLinks.textContent = "";
-    [["Ana səhifə", "#home"], ["Dərslər (1–26)", "#ders-" + WG.progress.getLastLesson()], ["Arayış (HTML/CSS/JS)", "#arayis"], ["Canlı Sandbox", "#sandbox"], ["İrəliləyişim", "#irelileyis"], ["Dizayn sistemi", "#komponentler"]].forEach(function (p) {
+    [["Ana səhifə", "#home"], ["Dərslər (1–32)", "#ders-" + WG.progress.getLastLesson()], ["Arayış (HTML/CSS/JS)", "#arayis"], ["Canlı Sandbox", "#sandbox"], ["İrəliləyişim", "#irelileyis"], ["Dizayn sistemi", "#komponentler"]].forEach(function (p) {
       var a = el("a", { href: p[1], class: "btn btn--secondary btn--block" }, p[0]); a.addEventListener("click", closeOverlay); tocSheetLinks.appendChild(a);
     });
     var tb = el("button", { type: "button", class: "btn btn--ghost btn--block" }, root.getAttribute("data-theme") === "dark" ? "Tema: İşıqlı rejimə keç" : "Tema: Tünd rejimə keç");
@@ -157,9 +157,9 @@
     var hero = el("section", { class: "section-block card hero-interactive" });
     var hg = el("div", { class: "grid grid--2", style: "align-items:center;" });
     var hl = el("div", { class: "stack" });
-    hl.appendChild(el("span", { class: "badge badge--accent" }, "Azərbaycan dilində · 26 dərs · 130 test · Canlı Sandbox"));
+    hl.appendChild(el("span", { class: "badge badge--accent" }, "Zero to Hero · 32 dərs · 160 test · Canlı Konsollu Sandbox"));
     hl.appendChild(el("h1", null, "HTML, CSS və JavaScript-i sıfırdan öyrən"));
-    hl.appendChild(el("p", { class: "muted", style: "margin:0;" }, "Müasir veb proqramlaşdırmanın üç təməlini canlı redaktor, vizual sxemlər və interaktiv testlərlə öyrən — tam oflayn (file://)."));
+    hl.appendChild(el("p", { class: "muted", style: "margin:0;" }, "Heç təcrübəsi olmayanlar üçün addım-addım lüğət, həyatdan bənzətmə, vizual sxemlər və canlı konsollu redaktor — tam oflayn (file://)."));
     var cta = el("div", { class: "row-wrap" });
     cta.appendChild(el("a", { href: "#ders-" + (done > 0 ? last.id : 1), class: "btn btn--primary" }, done > 0 ? "Davam et: Dərs " + last.id : "Öyrənməyə başla (Dərs 1)"));
     cta.appendChild(el("a", { href: "#sandbox", class: "btn btn--secondary" }, "Canlı Sandbox"));
@@ -178,7 +178,7 @@
     pCard.appendChild(pb); main.appendChild(pCard);
 
     var sh = el("div", { class: "section-head" });
-    sh.appendChild(el("h2", null, "Yol xəritəsi — 8 bölmə"));
+    sh.appendChild(el("h2", null, "Yol xəritəsi — 9 bölmə (0-dan Hero-ya)"));
     sh.appendChild(el("span", { class: "xs muted" }, "Ctrl+K axtarış · s Sandbox · ? qısayollar"));
     main.appendChild(sh);
 
@@ -187,7 +187,7 @@
     var grid = el("div", { class: "grid grid--2 grid--3 grid--4" });
     function renderRoadmap() {
       bar.textContent = "";
-      [["all", "Hamısı (8)"], ["HTML", "HTML"], ["CSS", "CSS"], ["JS", "JavaScript"]].forEach(function (fd) {
+      [["all", "Hamısı (9)"], ["HTML", "HTML (8 dərs)"], ["CSS", "CSS (10 dərs)"], ["JS", "JS & Layihələr (14 dərs)"]].forEach(function (fd) {
         var b = el("button", { type: "button", class: "chip" + (activeTag === fd[0] ? " is-active" : "") }, fd[1]);
         b.addEventListener("click", function () { activeTag = fd[0]; renderRoadmap(); });
         bar.appendChild(b);
@@ -258,7 +258,20 @@
     lesson.explanation.forEach(function (p) { es.appendChild(el("p", null, p)); });
     var an = el("div", { class: "callout callout--tip" }); an.appendChild(iconSvg("i-tip", false));
     var ab = el("div"); ab.appendChild(el("div", { class: "callout__title" }, lesson.analogy.title)); ab.appendChild(el("p", { class: "callout__body" }, lesson.analogy.body));
-    an.appendChild(ab); es.appendChild(an); article.appendChild(es);
+    an.appendChild(ab); es.appendChild(an);
+    if (lesson.glossary && lesson.glossary.length) {
+      var gl = el("div", { class: "card stack", style: "margin-top:16px;" });
+      gl.appendChild(el("strong", { class: "small" }, "Yeni terminlər (sadə lüğət)"));
+      var gGrid = el("div", { class: "grid grid--2", style: "gap:8px;" });
+      lesson.glossary.forEach(function (g) {
+        var gi = el("div", { style: "padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);" });
+        gi.appendChild(el("strong", { class: "xs", style: "color:var(--accent);" }, g.term));
+        gi.appendChild(el("div", { class: "xs muted" }, g.def));
+        gGrid.appendChild(gi);
+      });
+      gl.appendChild(gGrid); es.appendChild(gl);
+    }
+    article.appendChild(es);
 
     var vs = el("section", { class: "lesson-section", id: "s-vizual" });
     vs.appendChild(el("h2", null, "Vizual sxem"));
@@ -313,7 +326,11 @@
     abtn.addEventListener("click", function () { abox.hidden = !abox.hidden; abtn.textContent = abox.hidden ? "Cavabı göstər" : "Cavabı gizlət"; });
     var dbtn = el("button", { type: "button", class: "btn btn--primary btn--sm" }, WG.progress.isTaskDone(lesson.id) ? "Tamamlandı ✓" : "Tapşırığı işarələ");
     dbtn.addEventListener("click", function () { var nx = !WG.progress.isTaskDone(lesson.id); WG.progress.setTaskDone(lesson.id, nx); dbtn.textContent = nx ? "Tamamlandı ✓" : "Tapşırığı işarələ"; });
-    tbr.appendChild(hbtn); tbr.appendChild(abtn); tbr.appendChild(dbtn); tbr.appendChild(el("a", { href: "#sandbox", class: "btn btn--ghost btn--sm" }, "Sandbox-da sına →"));
+    var sbBtn = el("a", { href: "#sandbox", class: "btn btn--ghost btn--sm" }, lesson.sandbox ? "Bu dərsi Sandbox-da aç →" : "Sandbox-da sına →");
+    if (lesson.sandbox) {
+      sbBtn.addEventListener("click", function () { WG.sandbox.loadSnippet(lesson.sandbox); });
+    }
+    tbr.appendChild(hbtn); tbr.appendChild(abtn); tbr.appendChild(dbtn); tbr.appendChild(sbBtn);
     tc.appendChild(tbr); tc.appendChild(hb); tc.appendChild(abox); ts.appendChild(tc); article.appendChild(ts);
 
     var qs = el("section", { class: "lesson-section", id: "s-test" });

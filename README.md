@@ -1,11 +1,11 @@
 <div align="center">
   <img src="assets/hero-web.svg" alt="HTML, CSS və JavaScript kod kartları illüstrasiyası" width="280">
 
-  <h1>🌐 HTML, CSS və JavaScript İnteraktiv Dərsliyi</h1>
-  <p><strong>Azərbaycan dilində sıfırdan veb proqramlaşdırma öyrənmək üçün tam oflayn (<code>file://</code>) interaktiv dərslik, arayış və canlı Sandbox.</strong></p>
+  <h1>🌐 HTML, CSS və JavaScript — Zero to Hero Dərsliyi</h1>
+  <p><strong>Heç təcrübəsi olmayanlar üçün Azərbaycan dilində tam oflayn (<code>file://</code>) interaktiv veb proqramlaşdırma dərsliyi, lüğət, arayış və canlı konsollu Sandbox.</strong></p>
 
   <p>
-    <strong>8 bölmə</strong> · <strong>26 dərs</strong> · <strong>130 mini test sualı</strong> · <strong>54 arayış qeydi</strong> · <strong>Canlı Sandbox</strong> · <strong>Dark / Light tema</strong>
+    <strong>9 bölmə</strong> · <strong>32 dərs (0-dan Hero-ya)</strong> · <strong>160 mini test sualı</strong> · <strong>54 arayış qeydi</strong> · <strong>Canlı Konsollu Sandbox</strong>
   </p>
 
   <p>
@@ -15,28 +15,31 @@
 
 ---
 
-## ✨ Əsas imkanlar
+## ✨ Niyə bu versiya "Zero to Hero"-dur?
 
-- **Tam oflayn (`file://`):** `fetch`, ES `import`/`export`, `eval`, `innerHTML` və xarici CDN yoxdur — sadəcə `index.html` faylını brauzerdə açın.
-- **26 tam dərs (8 bölmə):** məqsəd, sadə izah, həyatdan bənzətmə, interaktiv vizual sxem, sintaksis, açar sözlər cədvəli, nümunə, ümumi səhvlər, praktik tapşırıq (ipucu + gizli cavab), **5 suallıq qarışdırılan mini test**, yekun.
-- **Canlı HTML/CSS/JS Sandbox (`#sandbox`):** Təcrid olunmuş `<iframe sandbox="allow-scripts">` içində 4 hazır şablon (*Salam kartı*, *Flexbox menyu*, *Sayğac*, *To-Do siyahısı*) ilə anlıq kod sınağı.
-- **Arayış (`#arayis`):** HTML (18), CSS (18), JavaScript (18) — cəmi **54** əsas teq, xüsusiyyət və metod.
-- **Sürətli axtarış:** `Ctrl+K` / `Cmd+K` / `/` komanda palitrası və 1 kliklə **Kopyala**.
-- **Responsive & Əlçatan:** `320px → 1366px+` üfüqi overflow yoxdur (`body overflow-x: visible`), bütün toxunma sahələri `≥ 48px`, `prefers-reduced-motion`, Dark/Light tema.
+- **Sıfırdan başlanğıc:** *"Veb sayt necə işləyir?"* və *"Teq, element, atribut nədir?"* dərslərindən başlayır.
+- **Yeni terminlər (Lüğət):** Hər dərsdə çətin ingiliscə terminlər (*DOM, Specificity, Viewport, Callback, Promise, CRUD, XSS*) sadə Azərbaycan dilində izah olunur.
+- **Canlı Konsollu Sandbox (`#sandbox`):** Təcrid olunmuş `<iframe sandbox="allow-scripts">` içində 5 hazır şablon (*İlk səhifəm*, *Flexbox menyu*, *Responsive Grid*, *Sayğac*, *To-Do*) + `console.log()` nəticələrini birbaşa ekranda göstərən **Konsol paneli**.
+- **Dərsdən birbaşa Sandbox-a:** *"Bu dərsi Sandbox-da aç →"* düyməsi həmin dərsin öz kodunu canlı redaktora yükləyir.
+- **160 qarışdırılan test sualı:** Hər dərsdə 5 sual, variantlar hər cəhddə qarışdırılır, klaviaturada `1–4` işləyir.
+- **54 arayış qeydi (`#arayis`):** HTML (18), CSS (18), JS (18) + `Ctrl+K` / `/` axtarış palitrası.
+- **3 real mini layihə:** *İnteraktiv Sayğac*, *Mini Viktorina*, *İnteraktiv To-Do*.
+- **Tam oflayn və əlçatan:** `fetch`, `eval`, `innerHTML`, ES module və CDN yoxdur; `320px → 1366px+` sıfır overflow, bütün toxunma sahələri `≥ 48px`, Dark/Light tema, `prefers-reduced-motion`.
 
 ---
 
-## 🗺️ Öyrənmə yol xəritəsi
+## 🗺️ Öyrənmə yol xəritəsi (9 bölmə, 32 dərs)
 
 ```mermaid
 flowchart LR
-    H1["1. HTML Əsasları<br/>(Dərs 1–4)"] --> H2["2. HTML Formalar & Media<br/>(Dərs 5–6)"]
-    H2 --> C1["3. CSS Əsasları<br/>(Dərs 7–10)"]
-    C1 --> C2["4. CSS Layout & Responsive<br/>(Dərs 11–13)"]
-    C2 --> C3["5. CSS İnteraktivlik<br/>(Dərs 14–15)"]
-    C3 --> J1["6. JS Əsasları<br/>(Dərs 16–19)"]
-    J1 --> J2["7. JS Data & DOM<br/>(Dərs 20–23)"]
-    J2 --> J3["8. Müasir JS & Layihə<br/>(Dərs 24–26)"]
+    S0["0. Sıfırdan<br/>(Dərs 1–2)"] --> H1["1. HTML Əsasları<br/>(Dərs 3–6)"]
+    H1 --> H2["2. Formalar & Media<br/>(Dərs 7–8)"]
+    H2 --> C1["3. CSS Əsasları<br/>(Dərs 9–13)"]
+    C1 --> C2["4. Layout & Responsive<br/>(Dərs 14–16)"]
+    C2 --> C3["5. CSS İnteraktivlik<br/>(Dərs 17–18)"]
+    C3 --> J1["6. JS Əsasları<br/>(Dərs 19–22)"]
+    J1 --> J2["7. JS Data & DOM<br/>(Dərs 23–26)"]
+    J2 --> J3["8. Müasir JS & Layihələr<br/>(Dərs 27–32)"]
 ```
 
 ## 📊 Məzmun paylanması
@@ -44,26 +47,12 @@ flowchart LR
 ```mermaid
 pie showData
     title "Dərs və Arayış paylanması"
-    "HTML Dərsləri (6)" : 6
-    "CSS Dərsləri (9)" : 9
-    "JavaScript Dərsləri (11)" : 11
+    "HTML & Başlanğıc (8)" : 8
+    "CSS Dərsləri (10)" : 10
+    "JS & Layihələr (14)" : 14
     "Arayış: HTML (18)" : 18
     "Arayış: CSS (18)" : 18
     "Arayış: JS (18)" : 18
-```
-
-## 🧱 Arxitektura
-
-```mermaid
-flowchart TB
-    HTML["index.html (file://)"]
-    HTML --> CSS["css/ — tokens, base, layout,<br/>components, animations, responsive"]
-    HTML --> ASSETS["assets/hero-web.svg"]
-    HTML --> DATA["data/ — lessons-html, lessons-css,<br/>lessons-js, reference, quizzes"]
-    HTML --> JS["js/ — progress, animations, quiz,<br/>search, sandbox, router, app"]
-    DATA --> STORE["window.WebGuide"]
-    JS --> STORE
-    JS --> LS["localStorage (try/catch)"]
 ```
 
 ---
@@ -75,7 +64,7 @@ git clone https://github.com/n4dlr/html_css_js_dersleri.git
 cd html_css_js_dersleri
 ```
 
-Sonra `index.html` faylını istənilən müasir brauzerdə açın.
+Sonra **`index.html`** faylını istənilən müasir brauzerdə (`file://`) açın.
 
 ## ⌨️ Klaviatura qısayolları
 
@@ -83,7 +72,7 @@ Sonra `index.html` faylını istənilən müasir brauzerdə açın.
 |---|---|
 | <kbd>Ctrl+K</kbd> / <kbd>/</kbd> | Axtarış palitrası |
 | <kbd>[</kbd> / <kbd>]</kbd> | Əvvəlki / Növbəti dərs |
-| <kbd>s</kbd> | Canlı Sandbox |
+| <kbd>s</kbd> | Canlı Konsollu Sandbox |
 | <kbd>1</kbd>–<kbd>4</kbd> | Mini testdə cavab seçimi |
 | <kbd>?</kbd> | Qısayollar siyahısı |
 | <kbd>Esc</kbd> | Açıq pəncərəni bağla |

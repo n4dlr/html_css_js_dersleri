@@ -1,123 +1,198 @@
-/* CSS Bölmələri — Dərs 7–15 */
+/* ZERO TO HERO — CSS (Dərs 9–18) */
 window.WebGuide = window.WebGuide || { sections: [], lessons: [], quizzes: {}, refs: [] };
 
 window.WebGuide.sections.push(
-  { id: "css-core", title: "CSS Əsasları", order: 3, tag: "CSS", description: "Selektorlar, kaskad, rənglər, tipoqrafiya, Box Model, Display və Position." },
-  { id: "css-layout", title: "CSS Layout və Responsive", order: 4, tag: "CSS", description: "Flexbox, CSS Grid, Media Queries və mobil-öncəlikli dizayn." },
-  { id: "css-fx", title: "CSS İnteraktivlik", order: 5, tag: "CSS", description: "CSS dəyişənləri, pseudo-siniflər, transition və keyframe animasiyaları." }
+  { id: "css-core", title: "3. CSS Əsasları", order: 4, tag: "CSS", description: "CSS qoşulması, selektorlar, rənglər, tipoqrafiya, Box Model, Display və Position." },
+  { id: "css-layout", title: "4. CSS Layout & Responsive", order: 5, tag: "CSS", description: "Flexbox, CSS Grid, Media Queries və mobil-öncəlikli dizayn." },
+  { id: "css-fx", title: "5. CSS İnteraktivlik", order: 6, tag: "CSS", description: "Dəyişənlər (tema), pseudo-siniflər, transition və keyframe animasiyaları." }
 );
 
 (function () {
   var L = window.WebGuide.lessons;
-  function add(id, sectionId, sectionTitle, title, time, diff, goals, explain, analogy, syntax, flags, ex, mistakes, task, summary) {
-    L.push({ id: id, sectionId: sectionId, sectionTitle: sectionTitle, track: "CSS", title: title, readTime: time, difficulty: diff, goals: goals, explanation: explain, analogy: analogy, syntax: syntax, flags: flags, examples: ex, mistakes: mistakes, task: task, summary: summary });
-  }
+  function add(o) { o.track = "CSS"; L.push(o); }
 
-  add(7, "css-core", "CSS Əsasları", "Selektorlar və kaskad", "6 dəq", "Başlanğıc",
-    ["Element, .class, #id və atribut selektorlarını ayırd edəcəksən.", "Specificity (üstünlük) qaydasını anlayacaqsan."],
-    ["CSS qaydaları üst-üstə düşəndə daha spesifik (güclü) selektor qalib gəlir: inline > #id > .class > element. Kod yazarkən əsasən .class işlətmək ən təmiz üsuldur."],
-    { title: "Həyatdan bənzətmə: Qaydalar iyerarxiyası", body: "Ümumi qayda (element) \"hamı forma geyinsin\" deyir; sinif qaydası (.vip) daha güclüdür; konkret şəxs (#eli) ən güclüdür." },
-    "p { color: #E8F1FB; }\n.card { padding: 16px; }\n#hero { margin-top: 24px; }\n.card > h2 { font-size: 1.4rem; }",
-    [{ flag: ".class", desc: "Təkrar istifadə olunan stil sinfi.", example: ".btn { ... }" }, { flag: "#id", desc: "Unikal element (spesifikliyi çox yüksəkdir).", example: "#header { ... }" }, { flag: "A > B", desc: "Yalnız birbaşa övlad elementi seçir.", example: "ul > li { ... }" }],
-    [{ title: "Çoxlu sinif birləşdirmə", code: ".btn.btn--primary { background: #2496ED; }", note: "Arasında boşluq yoxdursa eyni elementdə hər iki sinfi axtarır." }],
-    [{ problem: "Hər konfliktə !important yazmaq", solution: "!important saxlamağı çətinləşdirir; düzgün sinif strukturu və aşağı spesifiklik seç." }],
-    { title: "Praktik tapşırıq", prompt: ".card içindəki birbaşa p teqlərini seçən qayda yaz.", hint: ".card > p.", answer: ".card > p { line-height: 1.6; }" },
-    ["Gündəlik işdə .class selektorlarına üstünlük ver.", "!important son çarədir."]
-  );
+  add({
+    id: 9, sectionId: "css-core", sectionTitle: "3. CSS Əsasları", title: "CSS nədir və necə qoşulur?", readTime: "6 dəq", difficulty: "0-dan",
+    goals: ["HTML-ə CSS qoşmağın 3 yolunu (inline, internal, external) biləcəksən.", "Niyə external style.css faylının ən düzgün yol olduğunu anlayacaqsan.", "CSS qaydasının (selektor { xüsusiyyət: dəyər; }) quruluşunu oxuyacaqsan."],
+    explanation: [
+      "HTML səhifənin skeletini qurduqdan sonra onu gözəlləşdirmək üçün CSS (Cascading Style Sheets) istifadə olunur. Hər CSS qaydası üç hissədən ibarətdir: nəyi dəyişirik (selektor), hansı xüsusiyyəti (property) və nəyə (value).",
+      "Ən təmiz üsul bütün CSS-i ayrı style.css faylında yazıb HTML-in <head> hissəsində <link rel=\"stylesheet\" href=\"style.css\"> ilə qoşmaqdır. Beləcə bir faylı dəyişməklə bütün səhifələri yeniləyirsən."
+    ],
+    analogy: { title: "Həyatdan bənzətmə: Geyim və makiyaj", body: "HTML insanın özüdür; CSS isə geyim, rəng seçimi və üslubdur." },
+    glossary: [{ term: "Selektor", def: "Hansı HTML elementinin stilini dəyişdiyimizi göstərən ünvan." }, { term: "Xüsusiyyət (Property)", def: "Dəyişdirilən stil parametri (məs. color, font-size, padding)." }],
+    syntax: "/* HTML <head> daxilində */\n<link rel=\"stylesheet\" href=\"style.css\">\n\n/* style.css */\nh1 {\n  color: #22D3C5;\n  font-size: 2rem;\n}",
+    flags: [
+      { flag: "<link>", desc: "Xarici CSS faylını HTML-ə qoşur.", example: "<link rel=\"stylesheet\" href=\"style.css\">" },
+      { flag: "<style>", desc: "HTML daxilində daxili CSS bloku.", example: "<style>p { color: red; }</style>" },
+      { flag: "/* ... */", desc: "CSS şərhi (brauzer oxumur).", example: "/* Başlıq rəngi */" }
+    ],
+    examples: [{ title: "1. İlk CSS qaydası", code: "body { background: #07111F; color: #E8F1FB; }\nh1 { color: #38BDF8; }", note: "Hər qaydanın sonunda nöqtəli vergül (;) qoy." }],
+    mistakes: [{ problem: "Nöqtəli vergülü (;) unutmaq", solution: "Hər xüsusiyyət sətrini ; ilə bitir ki, sonrakı sətir pozulmasın." }],
+    task: { title: "Tapşırıq: Rəng ver", prompt: "h1 başlığını #22D3C5 rənginə və 2.2rem ölçüsünə gətirən CSS qaydası yaz.", hint: "h1 { color: ...; font-size: ...; }", answer: "h1 { color: #22D3C5; font-size: 2.2rem; }" },
+    summary: ["CSS qaydası: selektor { xüsusiyyət: dəyər; }", "Real layihədə external style.css faylı işlət."]
+  });
 
-  add(8, "css-core", "CSS Əsasları", "Rənglər, tipoqrafiya və vahidlər", "6 dəq", "Başlanğıc",
-    ["px, rem, em, % və clamp() fərqini izah edəcəksən.", "Kontrast (WCAG 4.5:1) və line-height oxunaqlılığını qoruyacaqsan."],
-    ["Şrift ölçüləri üçün rem işlətmək brauzer zoom/əlçatanlıq ayarlarına hörmət edir. clamp(min, ideal, max) ilə media query yazmadan axıcı başlıqlar qurmaq olur."],
-    { title: "Həyatdan bənzətmə: Rezin ölçü lenti", body: "px sabit taxta xətkeşdir; rem və clamp() isə ekran ölçüsünə görə uyğunlaşan elastik lentdir." },
-    "h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); }\nbody { font-size: 1rem; line-height: 1.7; max-width: 72ch; }",
-    [{ flag: "rem", desc: "Kök (html) şrift ölçüsünə nisbətən ölçü.", example: "1.5rem" }, { flag: "clamp()", desc: "Minimum, ideal və maksimum aralığı.", example: "clamp(1rem, 2vw, 1.5rem)" }, { flag: "ch", desc: "0 simvolunun eni (oxu sütunu üçün ideal).", example: "max-width: 72ch;" }],
-    [{ title: "Təmiz oxu bloku", code: "article p {\n  max-width: 72ch;\n  line-height: 1.7;\n}", note: "Göz yorulmadan oxunur." }],
-    [{ problem: "Açıq fonda açıq boz mətn yazmaq", solution: "Əsas mətn üçün ən azı 4.5:1 kontrast nisbətini qoru." }],
-    { title: "Praktik tapşırıq", prompt: "1.2rem–2rem arası axıcı h2 və 1.65 sətir hündürlüyü yaz.", hint: "clamp(1.2rem, 1rem + 1vw, 2rem).", answer: "h2 { font-size: clamp(1.2rem, 1rem + 1vw, 2rem); line-height: 1.65; }" },
-    ["Şrift üçün rem, başlıqlar üçün clamp(), oxu eni üçün 72ch ideal seçimdir."]
-  );
+  add({
+    id: 10, sectionId: "css-core", sectionTitle: "3. CSS Əsasları", title: "Selektorlar və kaskad", readTime: "6 dəq", difficulty: "Başlanğıc",
+    goals: ["Element, .class, #id və A > B selektorlarını ayırd edəcəksən.", "Specificity (üstünlük) sırasını biləcəksən."],
+    explanation: ["İki CSS qaydası eyni elementə fərqli rəng verəndə daha güclü (spesifik) olan qalib gəlir: inline > #id > .class > element. Gündəlik kod yazanda .class işlətmək ən təmiz və idarə olunan üsuldur."],
+    analogy: { title: "Həyatdan bənzətmə: Qaydalar sırası", body: "Ümumi qayda (hamı) < Sinif qaydası (.qrup) < Şəxsi qayda (#ad)." },
+    glossary: [{ term: "Specificity", def: "İki CSS qaydası toqquşanda hansının qalib gələcəyini təyin edən güc balı." }],
+    syntax: "p { color: #E8F1FB; }\n.card { padding: 16px; }\n#hero { margin-top: 24px; }\n.card > p { line-height: 1.7; }",
+    flags: [
+      { flag: ".class", desc: "Təkrar istifadə olunan sinif selektoru.", example: ".btn { ... }" },
+      { flag: "#id", desc: "Unikal element (yüksək spesifiklik).", example: "#main { ... }" },
+      { flag: "A > B", desc: "Yalnız birbaşa övlad elementi seçir.", example: "ul > li { ... }" }
+    ],
+    examples: [{ title: "1. İki sinfin birləşməsi", code: ".btn.btn--primary { background: #2496ED; }", note: "Eyni elementdə həm .btn, həm .btn--primary olmalıdır." }],
+    mistakes: [{ problem: "Hər problemə !important yazmaq", solution: "Konflikti !important ilə yox, düzgün .class strukturu ilə həll et." }],
+    task: { title: "Tapşırıq: Birbaşa övlad", prompt: ".box içindəki yalnız birbaşa h2 elementini seç.", hint: ".box > h2.", answer: ".box > h2 { color: #38BDF8; }" },
+    summary: ["Gündəlik CSS-də .class selektorlarına üstünlük ver.", "!important son çarədir."]
+  });
 
-  add(9, "css-core", "CSS Əsasları", "Box Model", "6 dəq", "Başlanğıc",
-    ["content, padding, border və margin qatlarını fərqləndirəcəksən.", "box-sizing: border-box qaydasının niyə vacib olduğunu biləcəksən."],
-    ["Hər HTML elementi dördbucaqlı qutudur. Defolt content-box rejimində padding və border elementin ümumi enini artırır; border-box isə width dəyərini dəyişməz saxlayır."],
-    { title: "Həyatdan bənzətmə: Hədiyyə qutusu", body: "Content hədiyyədir, padding içindəki köpükdür, border qutunun divarıdır, margin isə qonşu qutu ilə məsafədir." },
-    "*, *::before, *::after { box-sizing: border-box; }\n.box { width: 300px; padding: 16px; border: 2px solid #2496ED; margin: 12px; }",
-    [{ flag: "padding", desc: "Daxili boşluq (sərhəd ilə məzmun arası).", example: "padding: 16px;" }, { flag: "margin", desc: "Xarici boşluq (digər elementlərlə məsafə).", example: "margin: 0 auto;" }, { flag: "border-box", desc: "padding və border-i width içinə daxil edir.", example: "box-sizing: border-box;" }],
-    [{ title: "Bloku mərkəzləşdirmək", code: ".container { max-width: 1100px; margin: 0 auto; }", note: "Soldan və sağdan bərabər boşluq verir." }],
-    [{ problem: "box-sizing: border-box yazmadan width: 100% + padding verib üfüqi scroll almaq", solution: "CSS-in əvvəlində qlobal *, *::before, *::after { box-sizing: border-box; } yaz." }],
-    { title: "Praktik tapşırıq", prompt: "20px daxili boşluqlu, 1px sərhədli və border-box kart sinfi yaz.", hint: "box-sizing: border-box; padding: 20px; border: 1px solid ...;", answer: ".card { box-sizing: border-box; padding: 20px; border: 1px solid #24405F; border-radius: 12px; }" },
-    ["border-box hesablamanı proqnozlaşdırılan edir.", "padding daxili, margin xarici boşluqdur."]
-  );
+  add({
+    id: 11, sectionId: "css-core", sectionTitle: "3. CSS Əsasları", title: "Rənglər, tipoqrafiya və vahidlər", readTime: "6 dəq", difficulty: "Başlanğıc",
+    goals: ["px, rem, em, % və clamp() fərqini izah edəcəksən.", "WCAG 4.5:1 kontrast və 72ch oxu enini tətbiq edəcəksən."],
+    explanation: ["Şrift ölçüləri üçün px yerinə rem işlətmək əlçatanlığı qoruyur. clamp(min, ideal, max) ilə başlıqlar telefon və böyük monitorda özü axıcı böyüyür. Uzun abzasları 72ch enində saxlamaq gözün yorulmasının qarşısını alır."],
+    analogy: { title: "Həyatdan bənzətmə: Sabit xətkeş vs elastik lent", body: "px sabit taxta xətkeşdir; rem və clamp() isə ekran ölçüsünə uyğunlaşan elastik lentdir." },
+    glossary: [{ term: "Kontrast", def: "Mətn ilə fon arasındakı işıq fərqi (normal mətn üçün min 4.5:1)." }, { term: "rem", def: "Kök html şrift ölçüsünə (adətən 16px) nisbətən ölçü." }],
+    syntax: "h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); }\nbody { font-size: 1rem; line-height: 1.7; }\np { max-width: 72ch; }",
+    flags: [
+      { flag: "rem", desc: "Kök şriftə nisbətən ölçü.", example: "1.25rem" },
+      { flag: "clamp()", desc: "Axıcı min–ideal–max aralığı.", example: "clamp(1rem, 2vw, 1.5rem)" },
+      { flag: "ch", desc: "0 simvolunun eni (oxu sütunu üçün).", example: "max-width: 72ch;" }
+    ],
+    examples: [{ title: "1. Təmiz oxu sütunu", code: "article p { max-width: 72ch; line-height: 1.7; font-size: 1rem; }", note: "Mobildə də, desktopda da rahat oxunur." }],
+    mistakes: [{ problem: "Açıq fonda açıq boz mətn yazmaq", solution: "Mətn kontrastını ən azı 4.5:1 saxla." }],
+    task: { title: "Tapşırıq: Axıcı başlıq", prompt: "1.2rem–2.2rem arası axıcı h2 yaz.", hint: "clamp(1.2rem, 1rem + 1.2vw, 2.2rem).", answer: "h2 { font-size: clamp(1.2rem, 1rem + 1.2vw, 2.2rem); }" },
+    summary: ["Şrift üçün rem, başlıq üçün clamp(), oxu üçün 72ch."]
+  });
 
-  add(10, "css-core", "CSS Əsasları", "Display və Position", "6 dəq", "Orta",
-    ["block, inline, inline-block və none fərqini izah edəcəksən.", "static, relative, absolute, fixed və sticky mövqelərini seçəcəksən."],
-    ["sticky element scroll zamanı müəyyən nöqtəyə çatanda ekranda qalır (header üçün ideal). absolute isə ən yaxın positioned (relative) valideynə görə yerləşir."],
-    { title: "Həyatdan bənzətmə: Qeyd kağızı", body: "sticky kitab vərəqinə yapışan əlfəcindir, fixed isə monitorun şüşəsinə yapışan sabit etiketdir." },
-    ".header { position: sticky; top: 0; z-index: 100; }\n.parent { position: relative; }\n.badge { position: absolute; top: 8px; right: 8px; }",
-    [{ flag: "relative", desc: "Övlad absolute elementlər üçün istinad nöqtəsi olur.", example: "position: relative;" }, { flag: "fixed", desc: "Viewport-a (ekrana) sabit bağlanır.", example: "position: fixed; bottom: 0;" }, { flag: "sticky", desc: "Scroll zamanı top dəyərinə çatanda yapışır.", example: "position: sticky; top: 0;" }],
-    [{ title: "Mütləq mövqeli nişan", code: ".card { position: relative; }\n.card .tag { position: absolute; top: 12px; right: 12px; }", note: "Valideyndə relative olmasa nişan bütün səhifəyə görə qaçar." }],
-    [{ problem: "sticky işləməyəndə valideynin overflow: hidden olduğunu unutmaq", solution: "sticky-nin valideynlərində overflow: hidden yerinə overflow: visible saxla." }],
-    { title: "Praktik tapşırıq", prompt: "Yuxarıya yapışan header və z-index: 100 yaz.", hint: "position: sticky; top: 0; z-index: 100;", answer: "header { position: sticky; top: 0; z-index: 100; }" },
-    ["absolute valideynində relative tələb edir.", "z-index yalnız positioned elementlərdə işləyir."]
-  );
+  add({
+    id: 12, sectionId: "css-core", sectionTitle: "3. CSS Əsasları", title: "Box Model (Qutu modeli)", readTime: "6 dəq", difficulty: "Başlanğıc",
+    goals: ["content, padding, border və margin qatlarını ayırd edəcəksən.", "box-sizing: border-box qaydasını niyə hər layihədə yazmalı olduğunu biləcəksən."],
+    explanation: ["Brauzerdə hər element dördbucaqlı qutudur. Defolt content-box rejimində padding və border elementin enini gözlənilmədən böyüdür. border-box isə width dəyərini sabit saxlayır."],
+    analogy: { title: "Həyatdan bənzətmə: Hədiyyə qutusu", body: "Content hədiyyədir, padding içindəki köpük, border qutunun divarı, margin isə qonşu qutu ilə məsafədir." },
+    glossary: [{ term: "Padding", def: "Sərhəd ilə məzmun arasındakı daxili boşluq." }, { term: "Margin", def: "Elementin kənarındakı xarici boşluq." }],
+    syntax: "*, *::before, *::after { box-sizing: border-box; }\n.box { width: 300px; padding: 16px; border: 2px solid #2496ED; margin: 12px auto; }",
+    flags: [
+      { flag: "box-sizing", desc: "border-box en hesabını sabitləşdirir.", example: "box-sizing: border-box;" },
+      { flag: "padding", desc: "Daxili boşluq.", example: "padding: 16px;" },
+      { flag: "margin", desc: "Xarici boşluq (0 auto mərkəzləşdirir).", example: "margin: 0 auto;" }
+    ],
+    examples: [{ title: "1. Kart qutusu", code: ".card { padding: 20px; border: 1px solid #24405F; border-radius: 12px; }", note: "border-box sayəsində daşmır." }],
+    mistakes: [{ problem: "width: 100% + padding verib üfüqi scroll almaq", solution: "Qlobal box-sizing: border-box yaz." }],
+    task: { title: "Tapşırıq: Mərkəzi konteyner", prompt: "max-width: 960px və margin: 0 auto olan konteyner yaz.", hint: ".container { ... }", answer: ".container { max-width: 960px; margin: 0 auto; padding: 0 16px; }" },
+    summary: ["Həmişə *, *::before, *::after { box-sizing: border-box; } ilə başla."],
+    sandbox: { html: "<div class=\"box\">Box Model qutusu<br><small>padding: 24px, border: 4px, margin: 20px</small></div>", css: "body { background: #07111f; color: #e8f1fb; font-family: system-ui, sans-serif; padding: 16px; }\n.box { box-sizing: border-box; max-width: 320px; margin: 20px auto; padding: 24px; border: 4px solid #22d3c5; border-radius: 12px; background: #162a45; text-align: center; }", js: "console.log('border-box aktivdir!');" }
+  });
 
-  add(11, "css-layout", "CSS Layout və Responsive", "Flexbox", "7 dəq", "Orta",
-    ["Bir ölçülü (sətir və ya sütun) düzülüşləri Flexbox ilə quracaqsan.", "justify-content, align-items, gap və flex-wrap istifadə edəcəksən.", "Flex uşaqlarında min-width: 0 qaydasını biləcəksən."],
-    ["Flexbox naviqasiya çubuğu, düymə sırası və mərkəzləşdirmə üçün ən güclü vasitədir. flex-wrap: wrap kiçik ekranlarda daşmanın qarşısını alır."],
-    { title: "Həyatdan bənzətmə: Rəfdə kitab düzmək", body: "Kitabları bir sıraya qoyub aralığına bərabər məsafə (gap) vermək və ya rəfin ortasına yığmaq (justify-content: center) Flexbox-dur." },
-    ".row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }\n.row > * { min-width: 0; }",
-    [{ flag: "justify-content", desc: "Əsas ox üzrə düzülüş.", example: "justify-content: space-between;" }, { flag: "align-items", desc: "Çarpaz ox üzrə düzülüş.", example: "align-items: center;" }, { flag: "gap", desc: "Elementlər arası boşluq.", example: "gap: 12px;" }],
-    [{ title: "Mükəmməl mərkəzləşdirmə", code: ".center { display: flex; align-items: center; justify-content: center; min-height: 200px; }", note: "Həm üfüqi, həm şaquli mərkəz." }],
-    [{ problem: "Uzun söz flex item-i 320px ekrandan daşdırır", solution: "Flex övladına min-width: 0; və flex-wrap: wrap; ver." }],
-    { title: "Praktik tapşırıq", prompt: "Sol və sağ tərəfə yayılmış, 12px gap-li header flex qaydası yaz.", hint: "justify-content: space-between; align-items: center;", answer: ".bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }" },
-    ["Flexbox 1D düzülüş üçündür.", "Mobildə flex-wrap: wrap və min-width: 0 unutma."]
-  );
+  add({
+    id: 13, sectionId: "css-core", sectionTitle: "3. CSS Əsasları", title: "Display və Position", readTime: "6 dəq", difficulty: "Orta",
+    goals: ["block, inline, inline-block və none fərqini biləcəksən.", "relative, absolute, fixed və sticky mövqelərini seçəcəksən."],
+    explanation: ["block element yeni sətirdən başlayır (div, p, h1); inline isə sətrin içində axır (span, a, strong). sticky element scroll zamanı yuxarıya yapışır; fixed isə ekrana sabit bağlanır."],
+    analogy: { title: "Həyatdan bənzətmə: Əlfəcin və stiker", body: "sticky vərəqə yapışan əlfəcindir; fixed isə monitorun şüşəsinə yapışan stikerdir." },
+    glossary: [{ term: "z-index", def: "Üst-üstə düşən elementlərdə hansının üstə çıxacağını təyin edən rəqəm." }],
+    syntax: "header { position: sticky; top: 0; z-index: 100; }\n.parent { position: relative; }\n.badge { position: absolute; top: 8px; right: 8px; }",
+    flags: [
+      { flag: "relative", desc: "absolute övladlar üçün istinad nöqtəsi.", example: "position: relative;" },
+      { flag: "absolute", desc: "Ən yaxın positioned valideynə görə yerləşir.", example: "top: 8px; right: 8px;" },
+      { flag: "sticky", desc: "Scroll çatanda yapışıb qalır.", example: "position: sticky; top: 0;" }
+    ],
+    examples: [{ title: "1. Kart küncündə nişan", code: ".card { position: relative; }\n.badge { position: absolute; top: 10px; right: 10px; }", note: "Valideyndə relative mütləqdir." }],
+    mistakes: [{ problem: "sticky-nin valideynində overflow: hidden olması", solution: "sticky işləmirsə valideyndəki overflow: hidden-i yoxla." }],
+    task: { title: "Tapşırıq: Sabit alt naviqasiya", prompt: "Ekranın aşağısına yapışan fixed naviqasiya yaz.", hint: "position: fixed; bottom: 0; left: 0; right: 0;", answer: ".bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 110; }" },
+    summary: ["absolute valideynində relative tələb edir.", "z-index yalnız positioned elementdə işləyir."]
+  });
 
-  add(12, "css-layout", "CSS Layout və Responsive", "CSS Grid", "7 dəq", "Orta",
-    ["İki ölçülü (sətir + sütun) kart şəbəkələri quracaqsan.", "repeat(), auto-fit və minmax(0, 1fr) birləşməsini yazacaqsan."],
-    ["CSS Grid bütöv səhifə layout-u və kart şəbəkələri üçün idealdır. minmax(0, 1fr) sütunun içindəki uzun kod/mətnin səhifəni daşdırmasının qarşısını alır."],
-    { title: "Həyatdan bənzətmə: Şahmat taxtası", body: "Flexbox bir sıraya düzür; Grid isə həm sətirləri, həm sütunları eyni anda idarə edir." },
-    ".cards {\n  display: grid;\n  gap: 16px;\n  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));\n}",
-    [{ flag: "fr", desc: "Qalan boş sahənin pay vahidi.", example: "1fr 2fr" }, { flag: "minmax(0, 1fr)", desc: "Grid daşmasını önləyən təhlükəsiz sütun.", example: "repeat(3, minmax(0, 1fr))" }, { flag: "auto-fit", desc: "Ekran eninə görə sütun sayını avtomatik tənzimləyir.", example: "auto-fit" }],
-    [{ title: "3 sütunlu desktop səhifə", code: ".shell { display: grid; grid-template-columns: 280px minmax(0, 1fr) 240px; gap: 24px; }", note: "Orta sütun daşmadan elastik qalır." }],
-    [{ problem: "grid-template-columns: repeat(3, 1fr) ilə 320px-də overflow", solution: "1fr əvəzinə minmax(0, 1fr) yaz." }],
-    { title: "Praktik tapşırıq", prompt: "2 bərabər, daşmayan sütunlu Grid sinfi yaz.", hint: "repeat(2, minmax(0, 1fr)).", answer: ".grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }" },
-    ["Grid 2D layout üçündür.", "Həmişə minmax(0, 1fr) istifadə et."]
-  );
+  add({
+    id: 14, sectionId: "css-layout", sectionTitle: "4. CSS Layout & Responsive", title: "Flexbox — rahat düzülüş", readTime: "7 dəq", difficulty: "Orta",
+    goals: ["Menyu, düymə sırası və mərkəzləşdirməni Flexbox ilə quracaqsan.", "flex-wrap: wrap, gap və min-width: 0 qaydasını tətbiq edəcəksən."],
+    explanation: ["Flexbox bir ölçülü (ya sətir, ya sütun) düzülüşlər üçün möhtəşəm vasitədir. Sadəcə valideynə display: flex yazırsan, övladlar dərhal yan-yana düzülür. justify-content üfüqi, align-items isə şaquli hizalanmanı idarə edir."],
+    analogy: { title: "Həyatdan bənzətmə: Rəfdə kitab düzmək", body: "Kitabları bir sıraya qoyub aralığına bərabər məsafə (gap) vermək Flexbox-dur." },
+    glossary: [{ term: "gap", def: "Elementlər arasında kənarlara dəymədən verilən təmiz boşluq." }],
+    syntax: ".bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }\n.bar > * { min-width: 0; }",
+    flags: [
+      { flag: "justify-content", desc: "Əsas ox üzrə düzülüş.", example: "space-between / center" },
+      { flag: "align-items", desc: "Çarpaz ox üzrə düzülüş.", example: "center / stretch" },
+      { flag: "flex-wrap", desc: "Sığmayanda alt sətrə keçir.", example: "flex-wrap: wrap;" }
+    ],
+    examples: [{ title: "1. Mükəmməl mərkəz", code: ".center { display: flex; align-items: center; justify-content: center; min-height: 200px; }", note: "3 sətirdə həm üfüqi, həm şaquli mərkəz." }],
+    mistakes: [{ problem: "320px-də flex övladının ekranı daşdırması", solution: "Flex uşaqlarına min-width: 0; və valideynə flex-wrap: wrap; ver." }],
+    task: { title: "Tapşırıq: Responsive header", prompt: "Loqo solda, 3 link sağda, 12px boşluqlu flex header yaz.", hint: "justify-content: space-between.", answer: "header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }" },
+    summary: ["Flexbox 1D düzülüş üçündür.", "Mobildə wrap və min-width: 0 unutma."],
+    sandbox: { html: "<nav class=\"bar\">\n  <strong>Brend</strong>\n  <div class=\"links\"><a href=\"#\">Ana</a><a href=\"#\">Dərslər</a><a href=\"#\">Əlaqə</a></div>\n</nav>", css: "body { margin: 0; font-family: system-ui, sans-serif; background: #0f1e33; }\n.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: #07111f; color: #e8f1fb; border-bottom: 1px solid #24405f; }\n.links { display: flex; gap: 14px; }\na { color: #7dd3fc; text-decoration: none; font-weight: 600; }", js: "console.log('Flexbox menyu işləyir!');" }
+  });
 
-  add(13, "css-layout", "CSS Layout və Responsive", "Media Queries və Mobile-First", "6 dəq", "Orta",
-    ["min-width ilə mobile-first media query yazacaqsan.", "320px → 1366px arası daşmasız dizayn quracaqsan."],
-    ["Mobile-first yanaşmada əsas CSS kiçik ekran (1 sütun) üçün yazılır, böyük ekranlarda @media (min-width: ...) ilə sütunlar artırılır."],
-    { title: "Həyatdan bənzətmə: Modul masa", body: "Kiçik stol hazır gəlir; qonaq gələndə (min-width) əlavə hissələr qoşub böyüdürsən." },
-    ".grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }\n@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }",
-    [{ flag: "min-width", desc: "Müəyyən en və ondan böyük ekranlar.", example: "@media (min-width: 768px)" }, { flag: "hover: hover", desc: "Hover effektini yalnız siçanlı cihazlara verir.", example: "@media (hover: hover)" }],
-    [{ title: "Təhlükəsiz hover effekti", code: "@media (hover: hover) {\n  .card:hover { transform: translateY(-3px); }\n}", note: "Telefonlarda ilişmiş hover yaratmır." }],
-    [{ problem: "Həddindən artıq max-width yazıb əsas stili desktop-a bağlamaq", solution: "Əsas stili mobilə yaz, yuxarıya doğru min-width ilə genişləndir." }],
-    { title: "Praktik tapşırıq", prompt: "Mobil 1 sütun, 900px+ 3 sütun Grid yaz.", hint: "@media (min-width: 900px).", answer: ".g { display: grid; grid-template-columns: minmax(0,1fr); }\n@media (min-width: 900px) { .g { grid-template-columns: repeat(3, minmax(0,1fr)); } }" },
-    ["Mobile-first daha az və təmiz CSS deməkdir.", "hover effektlərini @media (hover: hover) içinə al."]
-  );
+  add({
+    id: 15, sectionId: "css-layout", sectionTitle: "4. CSS Layout & Responsive", title: "CSS Grid — kart şəbəkələri", readTime: "7 dəq", difficulty: "Orta",
+    goals: ["İki ölçülü (sətir + sütun) kart şəbəkələri quracaqsan.", "minmax(0, 1fr) və auto-fit istifadə edəcəksən."],
+    explanation: ["Flexbox bir sıra üçündür, CSS Grid isə bütöv cədvəlvari layout üçündür. repeat(auto-fit, minmax(min(220px, 100%), 1fr)) ilə kartlar media query olmadan özü 1, 2, 3, 4 sütuna bölünür."],
+    analogy: { title: "Həyatdan bənzətmə: Şahmat taxtası", body: "Sətirləri və sütunları eyni anda idarə edən dəqiq tor." },
+    glossary: [{ term: "fr", def: "Grid-də sərbəst boş sahənin pay vahidi." }],
+    syntax: ".grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }",
+    flags: [
+      { flag: "minmax(0, 1fr)", desc: "Daşmanın qarşısını alan sütun.", example: "repeat(2, minmax(0, 1fr))" },
+      { flag: "auto-fit", desc: "Sütun sayını avtomatik tənzimləyir.", example: "auto-fit" }
+    ],
+    examples: [{ title: "1. 3 sütunlu desktop səhifə", code: ".shell { display: grid; grid-template-columns: 260px minmax(0, 1fr) 220px; gap: 24px; }", note: "Orta sütun daşmadan elastik qalır." }],
+    mistakes: [{ problem: "repeat(3, 1fr) ilə mobildə overflow", solution: "1fr əvəzinə minmax(0, 1fr) yaz." }],
+    task: { title: "Tapşırıq: 2 sütunlu grid", prompt: "2 bərabər, 16px boşluqlu və daşmayan grid yaz.", hint: "repeat(2, minmax(0, 1fr)).", answer: ".g2 { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }" },
+    summary: ["Grid 2D layout üçündür.", "Həmişə minmax(0, 1fr) istifadə et."],
+    sandbox: { html: "<div class=\"grid\">\n  <div class=\"card\">Kart 1</div><div class=\"card\">Kart 2</div>\n  <div class=\"card\">Kart 3</div><div class=\"card\">Kart 4</div>\n</div>", css: "body { font-family: system-ui, sans-serif; padding: 16px; background: #07111f; color: #e8f1fb; }\n.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); }\n.card { background: #162a45; border: 1px solid #304a69; border-radius: 10px; padding: 20px; text-align: center; font-weight: 700; }", js: "console.log('Responsive grid hazırdır!');" }
+  });
 
-  add(14, "css-fx", "CSS İnteraktivlik", "CSS dəyişənləri və pseudo-siniflər", "6 dəq", "Orta",
-    [":root altında rəng tokenləri yaradacaqsan.", "data-theme=\"light\" ilə Dark/Light tema dəyişəcəksən.", ":hover, :focus-visible və :active vəziyyətlərini stil verəcəksən."],
-    ["CSS Custom Properties (--primary, --bg) tək yerdə rəngi dəyişməklə bütün saytı yeniləməyə imkan verir. Dark/Light tema buna əsaslanır."],
-    { title: "Həyatdan bənzətmə: İşıq tənzimləyicisi", body: "Hər lampanı ayrı dəyişmək yerinə əsas şitdən (--bg, --text) bütün evin işığını dəyişirsən." },
-    ":root { --bg: #07111F; --text: #E8F1FB; }\n[data-theme=\"light\"] { --bg: #F5F9FD; --text: #0D1B2A; }\nbody { background: var(--bg); color: var(--text); }",
-    [{ flag: "--ad", desc: "CSS dəyişən elan etmə.", example: "--primary: #2496ED;" }, { flag: "var(--ad)", desc: "Dəyişəni oxumaq.", example: "color: var(--primary);" }, { flag: ":focus-visible", desc: "Klaviatura fokus çərçivəsi.", example: ":focus-visible { outline: 3px solid var(--accent); }" }],
-    [{ title: "Əlçatan fokus halqası", code: ":focus-visible { outline: 3px solid #22D3C5; outline-offset: 2px; }", note: "Klaviatura istifadəçiləri üçün vacibdir." }],
-    [{ problem: "outline: none yazıb əvəzinə heç bir fokus göstərməmək", solution: "Həmişə aydın :focus-visible çərçivəsi saxla." }],
-    { title: "Praktik tapşırıq", prompt: ":root üçün --accent dəyişəni və .btn üçün :focus-visible yaz.", hint: "var(--accent).", answer: ":root { --accent: #22D3C5; }\n.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }" },
-    ["CSS dəyişənləri tema dəyişimini sadələşdirir.", "Klaviatura üçün :focus-visible vacibdir."]
-  );
+  add({
+    id: 16, sectionId: "css-layout", sectionTitle: "4. CSS Layout & Responsive", title: "Media Queries və Mobile-First", readTime: "6 dəq", difficulty: "Orta",
+    goals: ["min-width ilə mobile-first dizayn yazacaqsan.", "320px → 1366px arası sıfır overflow əldə edəcəksən."],
+    explanation: ["Əvvəl telefon (1 sütun) stilini yaz, sonra @media (min-width: 768px) və 1200px ilə planşet və desktop üçün genişləndir. Bu daha az, daha sürətli və bugsız CSS deməkdir."],
+    analogy: { title: "Həyatdan bənzətmə: Açılan masa", body: "Kiçik masa hazır gəlir; qonaq çoxalanda (min-width) yanlarını açıb böyüdürsən." },
+    glossary: [{ term: "Breakpoint", def: "Düzülüşün dəyişdiyi ekran eni (məs. 600px, 900px, 1200px)." }],
+    syntax: ".grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }\n@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }",
+    flags: [
+      { flag: "min-width", desc: "Böyük ekranlar üçün şərt.", example: "@media (min-width: 900px)" },
+      { flag: "hover: hover", desc: "Hover-i yalnız siçanlı cihazlara verir.", example: "@media (hover: hover)" },
+      { flag: "100dvh", desc: "Mobil dinamik viewport hündürlüyü.", example: "min-height: 100dvh;" }
+    ],
+    examples: [{ title: "1. Təhlükəsiz hover", code: "@media (hover: hover) { .card:hover { transform: translateY(-3px); } }", note: "Mobil toxunuşda ilişmir." }],
+    mistakes: [{ problem: "100vh işlədib mobildə kəsilmə almaq", solution: "100dvh işlət." }],
+    task: { title: "Tapşırıq: Breakpoint", prompt: "Mobil 1 sütun, 1024px+ 3 sütun Grid yaz.", hint: "@media (min-width: 1024px).", answer: ".g { display: grid; grid-template-columns: minmax(0,1fr); }\n@media (min-width: 1024px) { .g { grid-template-columns: repeat(3, minmax(0,1fr)); } }" },
+    summary: ["Mobile-first: əsas mobil, min-width ilə desktop."]
+  });
 
-  add(15, "css-fx", "CSS İnteraktivlik", "Transition və Animation", "6 dəq", "Orta",
-    ["Yalnız transform və opacity animasiya etməyin performans faydasını biləcəksən.", "@keyframes və prefers-reduced-motion dəstəyini yazacaqsan."],
-    ["width/height/top animasiyası brauzeri yenidən layout hesablamağa məcbur edir. transform və opacity isə GPU üzərində axıcı (60fps) işləyir."],
-    { title: "Həyatdan bənzətmə: Qapı və divar", body: "Rəsmi sürüşdürmək (transform) asandır; bütün divarı yenidən tikmək (width/height) yavaşdır." },
-    ".card { transition: transform 200ms cubic-bezier(.2,.8,.2,1); }\n@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }\n@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }",
-    [{ flag: "transition", desc: "İki vəziyyət arası yumşaq keçid.", example: "transition: transform 200ms ease;" }, { flag: "@keyframes", desc: "Çoxaddımlı animasiya ssenarisi.", example: "@keyframes fadeIn { ... }" }, { flag: "reduced-motion", desc: "Həssas istifadəçilər üçün animasiyanı dayandırır.", example: "@media (prefers-reduced-motion: reduce)" }],
-    [{ title: "Yüngül fırlanma spinneri", code: "@keyframes spin { to { transform: rotate(360deg); } }", note: "Yalnız transform işlədir." }],
-    [{ problem: "prefers-reduced-motion qaydasını unutmaq", solution: "Bütün davamlı animasiyaları reduced-motion altında dayandır." }],
-    { title: "Praktik tapşırıq", prompt: "0→1 opacity fadeIn keyframe və reduced-motion qaydası yaz.", hint: "@keyframes fadeIn.", answer: "@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }" },
-    ["GPU üçün transform və opacity seç.", "Həmişə prefers-reduced-motion dəstəklə."]
-  );
+  add({
+    id: 17, sectionId: "css-fx", sectionTitle: "5. CSS İnteraktivlik", title: "CSS dəyişənləri və Dark/Light tema", readTime: "6 dəq", difficulty: "Orta",
+    goals: [":root tokenləri ilə bütün sayt rənglərini idarə edəcəksən.", "data-theme=\"light\" və :focus-visible yazacaqsan."],
+    explanation: ["CSS dəyişənləri (--bg, --text, --primary) saytın palitrasını tək yerdə saxlayır. Tema dəyişəndə yalnız kök atribut (data-theme) yenilənir və bütün kartlar, düymələr anında rəngini dəyişir."],
+    analogy: { title: "Həyatdan bənzətmə: Əsas elektrik şiti", body: "Tək açarla bütün evin işıq rəngini dəyişmək kimidir." },
+    glossary: [{ term: "Design Token", def: "Təkrar istifadə olunan rəng, boşluq, radius dəyişəni." }],
+    syntax: ":root { --bg: #07111F; --text: #E8F1FB; }\n[data-theme=\"light\"] { --bg: #F5F9FD; --text: #0D1B2A; }\nbody { background: var(--bg); color: var(--text); }",
+    flags: [
+      { flag: ":root", desc: "Sənədin kök elementində token elanı.", example: "--primary: #2496ED;" },
+      { flag: "var()", desc: "Dəyişəni oxuyur.", example: "color: var(--text);" },
+      { flag: ":focus-visible", desc: "Klaviatura fokus çərçivəsi.", example: "outline: 3px solid var(--accent);" }
+    ],
+    examples: [{ title: "1. Fokus çərçivəsi", code: ":focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }", note: "Klaviatura istifadəçiləri üçün həyatidir." }],
+    mistakes: [{ problem: "outline: none yazıb fokus çərçivəsini silmək", solution: "Həmişə aydın :focus-visible saxla." }],
+    task: { title: "Tapşırıq: Token yarat", prompt: ":root altında --accent: #22D3C5 elan edib .btn-ə border kimi tətbiq et.", hint: "var(--accent).", answer: ":root { --accent: #22D3C5; }\n.btn { border: 2px solid var(--accent); }" },
+    summary: ["Tokenlər Dark/Light temanı asanlaşdırır."]
+  });
+
+  add({
+    id: 18, sectionId: "css-fx", sectionTitle: "5. CSS İnteraktivlik", title: "Transition və Animasiyalar", readTime: "6 dəq", difficulty: "Orta",
+    goals: ["Yalnız transform və opacity animasiya etməyi biləcəksən.", "@keyframes və prefers-reduced-motion dəstəyi yazacaqsan."],
+    explanation: ["width/height/top animasiyası brauzeri yorur. transform və opacity isə GPU üzərində 60fps axıcı işləyir. Həssas istifadəçilər üçün @media (prefers-reduced-motion: reduce) yazmaq mütləqdir."],
+    analogy: { title: "Həyatdan bənzətmə: Şəkli sürüşdürmək", body: "Rəsmi sürüşdürmək (transform) asandır; divarı yenidən tikmək (width) yavaşdır." },
+    glossary: [{ term: "GPU Acceleration", def: "Animasiyanın qrafik kartda axıcı icra olunması." }],
+    syntax: ".card { transition: transform 200ms cubic-bezier(.2,.8,.2,1); }\n@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }\n@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }",
+    flags: [
+      { flag: "transition", desc: "Yumşaq vəziyyət keçidi.", example: "transition: transform 200ms ease;" },
+      { flag: "@keyframes", desc: "Çoxaddımlı animasiya.", example: "@keyframes pulse { ... }" },
+      { flag: "reduced-motion", desc: "Animasiyanı dayandırır.", example: "@media (prefers-reduced-motion: reduce)" }
+    ],
+    examples: [{ title: "1. Yumşaq düymə effekti", code: ".btn:active { transform: scale(0.97); }", note: "Klik hissini gücləndirir." }],
+    mistakes: [{ problem: "prefers-reduced-motion unutmaq", solution: "Hər davamlı animasiyanı reduced-motion-da söndür." }],
+    task: { title: "Tapşırıq: Fade animasiyası", prompt: "opacity 0 → 1 fadeIn @keyframes yaz.", hint: "from { opacity: 0; } to { opacity: 1; }", answer: "@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }" },
+    summary: ["Axıcı animasiya = transform + opacity.", "prefers-reduced-motion həmişə olmalıdır."]
+  });
 })();
