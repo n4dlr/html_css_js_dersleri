@@ -27,7 +27,16 @@
 .pull-progress { width: 100%; height: 10px; background: #132842; border: 1px solid #304A69; border-radius: var(--r-pill); overflow: hidden; }
 .pull-progress__fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2496ED, #22D3C5); transition: width 420ms var(--ease); }
 
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.main-wrap > * {
+  animation: fadeUp 260ms var(--ease) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-art { animation: none; }
-  .dg-box, .pull-progress__fill { transition: none !important; }
+  .main-wrap > * { animation: none !important; }
+  .dg-box, .pull-progress__fill, .back-to-top { transition: none !important; }
 }

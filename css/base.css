@@ -2,7 +2,14 @@
 html { font-size: 100%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100dvh;
-  background: var(--bg); color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px circle at 12% 0%, var(--ambient-glow-1), transparent 52%),
+    radial-gradient(700px circle at 92% 8%, var(--ambient-glow-2), transparent 48%),
+    linear-gradient(var(--ambient-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ambient-grid) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  color: var(--text);
   font-family: var(--font-sans); font-size: var(--text-body); line-height: 1.7;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }

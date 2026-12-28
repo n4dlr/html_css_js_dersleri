@@ -122,11 +122,14 @@
   });
 
   var lastY = window.scrollY;
+  var topBtn = document.getElementById("btn-back-to-top");
+  if (topBtn) topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
     header.classList.toggle("is-scrolled", y > 8);
     if (y > 90 && y > lastY + 4 && !activeOverlay) header.classList.add("is-hidden");
     else if (y < lastY - 4 || y <= 40) header.classList.remove("is-hidden");
+    if (topBtn) topBtn.classList.toggle("is-visible", y > 360);
     lastY = y;
     var h = document.documentElement.scrollHeight - window.innerHeight;
     progressFill.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
@@ -146,7 +149,10 @@
   }
   function setActiveNav(name) {
     document.querySelectorAll(".bottom-nav__item[data-nav]").forEach(function (i) { i.classList.toggle("is-active", i.getAttribute("data-nav") === name); });
+    var map = { lesson: "#ders-1", reference: "#arayis", sandbox: "#sandbox", progress: "#irelileyis" };
+    document.querySelectorAll(".header-nav a").forEach(function (a) { a.classList.toggle("is-active", map[name] === a.getAttribute("href")); });
   }
+  function trackBadgeClass(t) { return t === "HTML" ? "badge--html" : (t === "CSS" ? "badge--css" : "badge--js"); }
 
   function renderHome() {
     currentLessonId = null; main.textContent = ""; fillDefaultMenu(); setActiveNav("home");
@@ -177,6 +183,15 @@
     var pb = el("div", { class: "progress-bar" }); var pf = el("div", { class: "progress-bar__fill" }); pf.style.width = pct + "%"; pb.appendChild(pf);
     pCard.appendChild(pb); main.appendChild(pCard);
 
+    var strip = el("section", { class: "section-block stat-strip", "aria-label": "Dərslik göstəriciləri" });
+    [[String(total), "Addım-addım dərs"], ["160", "Qarışdırılan test"], [String(WG.refs.length), "Arayış qeydi"], ["5", "Canlı Sandbox şablon"]].forEach(function (p) {
+      var st = el("div", { class: "stat-tile" });
+      st.appendChild(el("span", { class: "stat-tile__val" }, p[0]));
+      st.appendChild(el("span", { class: "stat-tile__lbl" }, p[1]));
+      strip.appendChild(st);
+    });
+    main.appendChild(strip);
+
     var sh = el("div", { class: "section-head" });
     sh.appendChild(el("h2", null, "Yol xəritəsi — 9 bölmə (0-dan Hero-ya)"));
     sh.appendChild(el("span", { class: "xs muted" }, "Ctrl+K axtarış · s Sandbox · ? qısayollar"));
@@ -196,9 +211,9 @@
       WG.sections.slice().sort(function (a, b) { return a.order - b.order; }).filter(function (s) { return activeTag === "all" || s.tag === activeTag; }).forEach(function (sec) {
         var list = WG.lessons.filter(function (l) { return l.sectionId === sec.id; });
         var sd = list.filter(function (l) { return WG.progress.isLessonDone(l.id); }).length;
-        var card = el("article", { class: "lesson-card" + (sd === list.length && list.length ? " is-done" : "") });
+        var card = el("article", { class: "lesson-card" + (sd === list.length && list.length ? " is-done" : ""), "data-track": sec.tag });
         var meta = el("div", { class: "lesson-card__meta" });
-        meta.appendChild(el("span", { class: "badge badge--primary" }, sec.tag));
+        meta.appendChild(el("span", { class: "badge " + trackBadgeClass(sec.tag) }, sec.tag));
         meta.appendChild(el("span", { class: "badge badge--neutral" }, sd + " / " + list.length));
         card.appendChild(meta);
         card.appendChild(el("h3", { style: "margin:0;" }, sec.title));
@@ -241,8 +256,15 @@
     var tocItems = [["s-meqsed", "Məqsədlər"], ["s-izah", "Sadə izah"], ["s-vizual", "Vizual sxem"], ["s-sintaksis", "Sintaksis"], ["s-cedvel", "Açar sözlər"], ["s-numune", "Nümunə"], ["s-tapsiriq", "Tapşırıq"], ["s-test", "Mini test"], ["s-yekun", "Yekun"]];
 
     var hd = el("header", { class: "lesson-section" });
+    var bc = el("nav", { class: "breadcrumb", "aria-label": "Yol göstərici" });
+    bc.appendChild(el("a", { href: "#home" }, "Ana səhifə"));
+    bc.appendChild(el("span", { "aria-hidden": "true" }, "/"));
+    bc.appendChild(el("span", null, lesson.sectionTitle));
+    bc.appendChild(el("span", { "aria-hidden": "true" }, "/"));
+    bc.appendChild(el("span", null, "Dərs " + lesson.id));
+    hd.appendChild(bc);
     var mt = el("div", { class: "row-wrap", style: "margin-bottom:8px;" });
-    mt.appendChild(el("span", { class: "badge badge--primary" }, lesson.track));
+    mt.appendChild(el("span", { class: "badge " + trackBadgeClass(lesson.track) }, lesson.track));
     mt.appendChild(el("span", { class: "badge badge--neutral" }, "Dərs " + lesson.id + " / " + WG.lessons.length));
     mt.appendChild(el("span", { class: "badge badge--accent" }, lesson.readTime + " · " + lesson.difficulty));
     hd.appendChild(mt); hd.appendChild(el("h1", null, lesson.title)); article.appendChild(hd);
@@ -264,7 +286,7 @@
       gl.appendChild(el("strong", { class: "small" }, "Yeni terminlər (sadə lüğət)"));
       var gGrid = el("div", { class: "grid grid--2", style: "gap:8px;" });
       lesson.glossary.forEach(function (g) {
-        var gi = el("div", { style: "padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);" });
+        var gi = el("div", { class: "glossary-item" });
         gi.appendChild(el("strong", { class: "xs", style: "color:var(--accent);" }, g.term));
         gi.appendChild(el("div", { class: "xs muted" }, g.def));
         gGrid.appendChild(gi);
@@ -369,7 +391,7 @@
   }
 
   function renderReference() {
-    currentLessonId = null; main.textContent = ""; fillDefaultMenu(); setActiveNav("");
+    currentLessonId = null; main.textContent = ""; fillDefaultMenu(); setActiveNav("reference");
     document.title = "Arayış — HTML, CSS & JS";
     var cat = "all", query = "";
     var sh = el("div", { class: "section-head" }); sh.appendChild(el("h1", { style: "margin:0;" }, "HTML / CSS / JS Arayışı")); sh.appendChild(el("span", { class: "xs muted" }, WG.refs.length + " qeyd")); main.appendChild(sh);
@@ -423,7 +445,7 @@
   }
 
   function renderProgressView() {
-    currentLessonId = null; main.textContent = ""; fillDefaultMenu(); setActiveNav("");
+    currentLessonId = null; main.textContent = ""; fillDefaultMenu(); setActiveNav("progress");
     document.title = "İrəliləyişim — HTML, CSS & JS";
     var total = WG.lessons.length, done = WG.progress.getCompletedCount(), pct = total ? Math.round((done / total) * 100) : 0;
     var sh = el("div", { class: "section-head" }); sh.appendChild(el("h1", { style: "margin:0;" }, "İrəliləyişim"));

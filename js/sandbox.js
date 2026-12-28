@@ -77,12 +77,16 @@
     editors.appendChild(runRow);
 
     var right = document.createElement("div"); right.className = "stack";
-    var previewCard = document.createElement("div"); previewCard.className = "card stack";
-    var pTitle = document.createElement("strong"); pTitle.className = "small"; pTitle.textContent = "Canlı önizləmə";
+    var previewCard = document.createElement("div"); previewCard.className = "stack"; previewCard.style.gap = "0";
+    var chrome = document.createElement("div"); chrome.className = "preview-chrome";
+    var dots = document.createElement("div"); dots.className = "window-dots"; dots.setAttribute("aria-hidden", "true");
+    dots.appendChild(document.createElement("span")); dots.appendChild(document.createElement("span")); dots.appendChild(document.createElement("span"));
+    var pTitle = document.createElement("span"); pTitle.className = "xs muted mono"; pTitle.textContent = "canlı-önizləmə.html";
+    chrome.appendChild(dots); chrome.appendChild(pTitle);
     var frame = document.createElement("iframe"); frame.className = "sandbox-frame";
     frame.setAttribute("title", "Canlı HTML/CSS/JS önizləməsi");
     frame.setAttribute("sandbox", "allow-scripts");
-    previewCard.appendChild(pTitle); previewCard.appendChild(frame);
+    previewCard.appendChild(chrome); previewCard.appendChild(frame);
 
     var consoleCard = document.createElement("div"); consoleCard.className = "code-block";
     var cHead = document.createElement("div"); cHead.className = "code-block__head";
