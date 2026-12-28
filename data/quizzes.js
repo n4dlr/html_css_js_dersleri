@@ -228,4 +228,46 @@ window.WebGuide = window.WebGuide || { sections: [], lessons: [], quizzes: {}, r
     q("Yeni bacarığı möhkəmləndirməyin ən güclü yolu hansıdır?", ["Öz layihəni yazmaq", "Yalnız video izləmək", "Kodu əzbərləmək", "Heç test verməmək"], 0, "Praktika əsasdır."),
     q("Gündəlik öyrənmədə hansı yanaşma daha effektivdir?", ["Hər gün 30 dəqiqə", "Ayda 1 dəfə 8 saat", "Yalnız oxumaq", "Heç təkrar etməmək"], 0, "Davamlılıq qalib gəlir.")
   ];
+  Q[33] = [
+    q("fetch() 404 və ya 500 cavabında özü xəta atırmı?", ["Xeyr, response.ok yoxlanmalıdır", "Bəli, həmişə catch-ə düşür", "Yalnız POST sorğusunda", "Yalnız Chrome-da"], 0, "response.ok 200–299 aralığında true olur."),
+    q("JS obyektini JSON mətninə çevirən metod?", ["JSON.stringify()", "JSON.decode()", "Object.toText()", "String.json()"], 0, "POST body göndərərkən işlədilir."),
+    q("HTTP cavabını JS obyektinə çevirən Promise metodu?", ["res.json()", "res.object()", "res.parse()", "res.data()"], 0, "await res.json() kimi istifadə olunur."),
+    q("Serverdən gələn mətni DOM-a təhlükəsiz yazmaq üçün?", ["element.textContent", "element.innerHTML", "document.write()", "eval()"], 0, "XSS hücumunun qarşısını alır."),
+    q("API sorğusunda yaxşı UX neçə əsas vəziyyəti göstərir?", ["3 (loading, success, error)", "Yalnız success", "Heç biri", "Yalnız console.log"], 0, "İstifadəçi nə baş verdiyini görməlidir.")
+  ];
+  Q[34] = [
+    q("0 dəyəri olduqda 'count ?? 10' nə qaytarır?", ["0", "10", "null", "undefined"], 0, "?? yalnız null və undefined zamanı sağ tərəfi seçir."),
+    q("user?.address?.city ifadəsi address yoxdursa nə edir?", ["undefined qaytarır", "Səhifəni çökdürür", "0 qaytarır", "false qaytarır"], 0, "Optional chaining TypeError-un qarşısını alır."),
+    q("Massivi dəyişmədən yeni elementlə kopyalayan sintaksis?", ["[...arr, item]", "arr.delete(item)", "arr = item", "copy(arr)"], 0, "Spread operatoru immutability qoruyur."),
+    q("const { name } = user; nə adlanır?", ["Destructuring", "Hoisting", "Recursion", "Cloning"], 0, "Obyektdən birbaşa dəyişən çıxarır."),
+    q("count || 10 ifadəsi count = 0 olduqda nə qaytarır?", ["10 (falsy saydığı üçün)", "0", "null", "NaN"], 0, "Ona görə rəqəmlərdə ?? daha təhlükəsizdir.")
+  ];
+  Q[35] = [
+    q("Regex-də rəqəmi (0–9) bildirən simvol?", ["\\d", "\\s", "\\w", "^"], 0, "/^\\d{4}$/ tam 4 rəqəmi yoxlayır."),
+    q("pattern.test(str) hansı tip nəticə qaytarır?", ["boolean (true/false)", "array", "number", "object"], 0, "Şablona uyğunluğu yoxlayır."),
+    q("Regex-də sətrin sonunu bildirən işarə?", ["$", "^", "*", "?"], 0, "^ başlanğıcı, $ sonu göstərir."),
+    q("Yalnız brauzer (JS) yoxlaması təhlükəsizlik üçün kifayətdirmi?", ["Xeyr, server də yoxlamalıdır", "Bəli, tam kifayətdir", "Yalnız Chrome-da bəli", "Yalnız HTTPS ilə"], 0, "Client-side validation rahatlıq üçündür."),
+    q("Parol yoxlamasında ən oxunaqlı yanaşma?", ["Ayrı kiçik şərtlər yazmaq", "300 simvollu tək Regex", "Yalnız uzunluğu yoxlamaq", "Heç yoxlamamaq"], 0, "Debug etmək və istifadəçiyə dəqiq ipucu vermək asandır.")
+  ];
+  Q[36] = [
+    q("Yalnız ikonu olan düymədə ekran oxuyucu adı nə ilə verilir?", ["aria-label", "font-size", "z-index", "margin"], 0, "Məsələn, aria-label='Bağla'."),
+    q("İstifadəçinin animasiyanı azaltma seçimini hansı media query tutur?", ["prefers-reduced-motion", "prefers-fast-cpu", "prefers-scroll", "no-animation"], 0, "Həssas istifadəçilər üçün vacibdir."),
+    q("Dinamik toast və ya test nəticəsini elan edən atribut?", ["aria-live='polite'", "role='img'", "hidden", "tabindex='99'"], 0, "Screen reader mətni oxuyur."),
+    q("outline: none yazıb fokus stili verməmək niyə pisdir?", ["Klaviatura istifadəçisi itir", "Şəkli silir", "Saytı bağlayır", "Fontu kiçildir"], 0, "Həmişə :focus-visible çərçivəsi saxla."),
+    q("Mətn kontrastı üçün WCAG AA minimum nisbəti?", ["4.5:1", "1.5:1", "2:1", "10:1"], 0, "Oxunaqlılıq üçün əsas standartdır.")
+  ];
+  Q[37] = [
+    q("Dəyişmiş və izlənməyən faylları göstərən komanda?", ["git status", "git clean", "git drop", "git view"], 0, "Commit-dən əvvəl yoxlamaq üçün idealdır."),
+    q("Statik HTML/CSS/JS saytını GitHub-da pulsuz yayımlayan xidmət?", ["GitHub Pages", "GitHub Email", "GitHub SQL", "GitHub Drive"], 0, "Avtomatik HTTPS link verir."),
+    q("Hansı fayl .env və node_modules kimi qovluqları gizlədir?", [".gitignore", "README.md", "index.html", "style.css"], 0, "Sirlərin GitHub-a sızmasını bloklayır."),
+    q("Layihənin tarixçəyə yazılmış versiyası nə adlanır?", ["Commit", "Branch", "Port", "Tag"], 0, "Aydın mesajlarla commit etmək yaxşı vərdişdir."),
+    q("Local commit-ləri GitHub-a göndərən komanda?", ["git push", "git pull", "git clone", "git init"], 0, "git push origin main.")
+  ];
+  Q[38] = [
+    q("Şəkillərdə width/height vermək nəyin qarşısını alır?", ["CLS (sürüşmə)", "404 xətası", "XSS", "CORS"], 0, "Yüklənən zaman mətn yerindən oynamır."),
+    q("loading='lazy' hansı şəkillərə verilməlidir?", ["Ekranın aşağısındakılara", "İlk ekran hero şəklinə", "Logo ikonuna", "Heç birinə"], 0, "Hero şəkli dərhal yüklənməlidir."),
+    q("JS faylını HTML oxunuşunu bloklamadan yükləyən atribut?", ["defer", "blocking", "sync", "hide"], 0, "<script src='app.js' defer></script>."),
+    q("Brauzerdə performans və SEO ölçən daxili alət?", ["Lighthouse (DevTools)", "Paint", "Calculator", "Notepad"], 0, "F12 → Lighthouse bölməsindədir."),
+    q("LCP nəyi ölçür?", ["Ən böyük görünən elementin yüklənməsi", "Parol uzunluğunu", "CSS rəng sayını", "Disk ölçüsünü"], 0, "Hədəf 2.5 saniyədən azdır.")
+  ];
 })();

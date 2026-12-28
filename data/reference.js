@@ -70,6 +70,26 @@ window.WebGuide.refCategories = [
     r("preventDefault()", "js", "Defolt brauzer əməliyyatını saxlayır.", "e.preventDefault();", 22),
     r("localStorage", "js", "Brauzerdə mətn əsaslı qalıcı yaddaş.", "localStorage.getItem('key')", 23),
     r("async / await", "js", "Oxunaqlı asinxron Promise axını.", "const data = await task();", 24),
-    r("try / catch", "js", "Xətaları təhlükəsiz tutur və idarə edir.", "try { ... } catch (e) { ... }", 25)
+    r("try / catch", "js", "Xətaları təhlükəsiz tutur və idarə edir.", "try { ... } catch (e) { ... }", 25),
+
+    /* Hero & Real Web (18) */
+    r("fetch()", "js", "HTTP sorğu göndərib Promise qaytarır.", "const res = await fetch(url);", 33),
+    r("response.ok", "js", "HTTP statusu 200–299 olduqda true.", "if (!res.ok) throw new Error();", 33),
+    r("JSON.stringify()", "js", "Obyekti JSON sətrinə çevirir.", "JSON.stringify({ a: 1 })", 33),
+    r("JSON.parse()", "js", "JSON sətrini JS obyektinə çevirir.", "JSON.parse(raw)", 33),
+    r("Destructuring", "js", "Obyekt/massivdən birbaşa dəyər çıxarır.", "const { name } = user;", 34),
+    r("Spread (...)", "js", "Massiv/obyekti dəyişmədən kopyalayır.", "const next = [...arr, 4];", 34),
+    r("Optional Chaining (?.)", "js", "Null/undefined olduqda çökməz.", "user?.address?.city", 34),
+    r("Nullish Coalescing (??)", "js", "Yalnız null/undefined defoltu.", "val ?? 'defolt'", 34),
+    r("RegExp.test()", "js", "Mətnin şablona uyğunluğunu yoxlayır.", "/^\\d{4}$/.test(code)", 35),
+    r("aria-label", "html", "İkon düymələrə ekran oxuyucu adı.", "aria-label='Bağla'", 36),
+    r("aria-live", "html", "Dinamik mesajları ekran oxuyucuya elan edir.", "aria-live='polite'", 36),
+    r("prefers-reduced-motion", "css", "İstifadəçinin animasiya azaltma seçimi.", "@media (prefers-reduced-motion: reduce)", 36),
+    r("git status", "js", "Dəyişmiş faylları göstərir.", "git status", 37),
+    r("git commit -m", "js", "Dəyişiklikləri tarixçəyə yazır.", "git commit -m 'feat: ...'", 37),
+    r("git push", "js", "Commit-ləri GitHub-a göndərir.", "git push origin main", 37),
+    r("loading='lazy'", "html", "Aşağıdakı şəkilləri gec yükləyir.", "<img loading='lazy' ...>", 38),
+    r("defer", "html", "Script-i HTML bloklamadan yükləyir.", "<script src='a.js' defer></script>", 38),
+    r("Core Web Vitals", "html", "LCP, INP və CLS performans ölçüləri.", "DevTools -> Lighthouse", 38)
   ];
 })();
