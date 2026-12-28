@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-labelledby="web-title web-desc">
+  <title id="web-title">HTML, CSS və JavaScript interaktiv kod kartları</title>
+  <desc id="web-desc">Brauzer pəncərəsi üzərində üç rəngli kod bloku: HTML strukturu, CSS dizaynı və JavaScript məntiqi.</desc>
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3C5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2496ED" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132842"/>
+      <stop offset="100%" stop-color="#0B192B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ambient backdrop -->
+  <rect x="26" y="34" width="368" height="196" rx="18" fill="url(#winGrad)" stroke="#2E4E73" stroke-width="2"/>
+  <path d="M26 70 H394" stroke="#2E4E73" stroke-width="2"/>
+  <circle cx="52" cy="52" r="6" fill="#F87171"/>
+  <circle cx="74" cy="52" r="6" fill="#FBBF24"/>
+  <circle cx="96" cy="52" r="6" fill="#34D399"/>
+  <rect x="122" y="43" width="246" height="18" rx="9" fill="#07111F" stroke="#24405F"/>
+
+  <!-- Soft wave behind cards -->
+  <path d="M28 190 Q120 164 210 186 T392 178 V228 H28 Z" fill="url(#bgGlow)"/>
+
+  <!-- HTML Card -->
+  <g transform="translate(46, 92)">
+    <rect width="98" height="106" rx="12" fill="#172A40" stroke="#F97316" stroke-width="2.5"/>
+    <rect x="12" y="14" width="44" height="18" rx="6" fill="#F97316" fill-opacity="0.2"/>
+    <text x="34" y="27" text-anchor="middle" fill="#FDBA74" font-family="ui-monospace, monospace" font-size="11" font-weight="700">HTML</text>
+    <text x="49" y="64" text-anchor="middle" fill="#E8F1FB" font-family="ui-monospace, monospace" font-size="24" font-weight="700">&lt;/&gt;</text>
+    <rect x="16" y="80" width="66" height="6" rx="3" fill="#F97316" fill-opacity="0.65"/>
+  </g>
+
+  <!-- CSS Card -->
+  <g transform="translate(161, 82)">
+    <rect width="98" height="116" rx="12" fill="#172A40" stroke="#38BDF8" stroke-width="2.5"/>
+    <rect x="12" y="14" width="40" height="18" rx="6" fill="#38BDF8" fill-opacity="0.2"/>
+    <text x="32" y="27" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="11" font-weight="700">CSS</text>
+    <text x="49" y="68" text-anchor="middle" fill="#E8F1FB" font-family="ui-monospace, monospace" font-size="24" font-weight="700">{ }</text>
+    <rect x="16" y="86" width="44" height="6" rx="3" fill="#38BDF8" fill-opacity="0.75"/>
+    <rect x="16" y="97" width="66" height="6" rx="3" fill="#22D3C5" fill-opacity="0.65"/>
+  </g>
+
+  <!-- JS Card -->
+  <g transform="translate(276, 92)">
+    <rect width="98" height="106" rx="12" fill="#172A40" stroke="#FBBF24" stroke-width="2.5"/>
+    <rect x="12" y="14" width="32" height="18" rx="6" fill="#FBBF24" fill-opacity="0.2"/>
+    <text x="28" y="27" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, monospace" font-size="11" font-weight="700">JS</text>
+    <text x="49" y="64" text-anchor="middle" fill="#E8F1FB" font-family="ui-monospace, monospace" font-size="22" font-weight="700">fn()</text>
+    <rect x="16" y="80" width="66" height="6" rx="3" fill="#FBBF24" fill-opacity="0.7"/>
+  </g>
+</svg>
