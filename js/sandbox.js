@@ -114,6 +114,33 @@
     }
     window.addEventListener("message", onMsg);
 
+    var CHALLENGES = [
+      { id: "w1", label: "Semantik HTML teqi işlət (<nav>, <main>, <article> və ya <form>)", test: function (h) { return /<(nav|main|article|section|form)\b/i.test(h); } },
+      { id: "w2", label: "Flexbox və ya CSS Grid düzülüşü yaz", test: function (h, c) { return /display\s*:\s*(flex|grid)/i.test(c); } },
+      { id: "w3", label: "Responsiv qayda (auto-fit, minmax və ya @media) yaz", test: function (h, c) { return /(auto-fit|minmax|@media)/i.test(c); } },
+      { id: "w4", label: "addEventListener və ya onclick hadisəsi qoş", test: function (h, c, j) { return /(addEventListener|\.onclick\s*=)/.test(j); } },
+      { id: "w5", label: "Təhlükəsiz DOM yeniləməsi (textContent / createElement)", test: function (h, c, j) { return /(textContent|createElement)/.test(j); } },
+      { id: "w6", label: "console.log() ilə nəticəni yoxla", test: function (h, c, j) { return /console\.log\s*\(/.test(j); } }
+    ];
+    var doneMap = {};
+    var chCard = document.createElement("div"); chCard.className = "card stack"; chCard.style.gap = "8px";
+    var chTitle = document.createElement("h3"); chTitle.style.margin = "0";
+    var chList = document.createElement("div"); chList.className = "stack"; chList.style.gap = "6px";
+    chCard.appendChild(chTitle); chCard.appendChild(chList);
+
+    function renderChallenges() {
+      var cnt = 0; chList.textContent = "";
+      CHALLENGES.forEach(function (ch) {
+        if (ch.test(hTa.value, cTa.value, jTa.value)) doneMap[ch.id] = true;
+        if (doneMap[ch.id]) cnt++;
+        var row = document.createElement("div"); row.className = "small";
+        row.style.color = doneMap[ch.id] ? "var(--success)" : "var(--text-muted)";
+        row.textContent = (doneMap[ch.id] ? "✓ " : "○ ") + ch.label;
+        chList.appendChild(row);
+      });
+      chTitle.textContent = "Praktik Tapşırıqlar (" + cnt + " / " + CHALLENGES.length + ")";
+    }
+
     function run() {
       cOut.textContent = "";
       var bridge = "<scr" + "ipt>(function(){" +
@@ -124,6 +151,7 @@
         cTa.value + "</style></head><body>" +
         hTa.value + bridge + "<scr" + "ipt>" + jTa.value + "</scr" + "ipt></body></html>";
       frame.setAttribute("srcdoc", doc);
+      renderChallenges();
     }
 
     function renderChips() {
@@ -144,7 +172,7 @@
     rstBtn.addEventListener("click", function () { hTa.value = active.html; cTa.value = active.css; jTa.value = active.js; run(); });
     renderChips();
     run();
-    right.appendChild(previewCard); right.appendChild(consoleCard);
+    right.appendChild(previewCard); right.appendChild(consoleCard); right.appendChild(chCard);
     layout.appendChild(editors); layout.appendChild(right);
     host.appendChild(layout);
   }
