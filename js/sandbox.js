@@ -73,7 +73,8 @@
     var runRow = document.createElement("div"); runRow.className = "row-wrap";
     var runBtn = document.createElement("button"); runBtn.type = "button"; runBtn.className = "btn btn--primary"; runBtn.textContent = "İşə sal ▶";
     var rstBtn = document.createElement("button"); rstBtn.type = "button"; rstBtn.className = "btn btn--secondary"; rstBtn.textContent = "Sıfırla";
-    runRow.appendChild(runBtn); runRow.appendChild(rstBtn);
+    var expBtn = document.createElement("button"); expBtn.type = "button"; expBtn.className = "btn btn--ghost"; expBtn.textContent = "HTML yüklə";
+    runRow.appendChild(runBtn); runRow.appendChild(rstBtn); runRow.appendChild(expBtn);
     editors.appendChild(runRow);
 
     var right = document.createElement("div"); right.className = "stack";
@@ -99,10 +100,26 @@
     consoleCard.appendChild(cHead); consoleCard.appendChild(cOut);
     clrBtn.addEventListener("click", function () { cOut.textContent = ""; });
 
+    var msgCount = 0;
+    var MAX_LOGS = 100;
+    var MAX_MSG_LEN = 2000;
+
     function addLog(text, isErr) {
+      if (msgCount >= MAX_LOGS) {
+        if (msgCount === MAX_LOGS) {
+          var cap = document.createElement("div");
+          cap.style.color = "#FBBF24";
+          cap.textContent = "> [Təhlükəsizlik limiti] Maksimum " + MAX_LOGS + " konsol sətri göstərildi.";
+          cOut.appendChild(cap);
+          msgCount++;
+        }
+        return;
+      }
+      msgCount++;
       var line = document.createElement("div");
       line.style.color = isErr ? "#FCA5A5" : "#6EE7B7";
-      line.textContent = "> " + text;
+      var safe = String(text || "").slice(0, MAX_MSG_LEN);
+      line.textContent = "> " + safe;
       cOut.appendChild(line);
       cOut.scrollTop = cOut.scrollHeight;
     }
@@ -110,9 +127,36 @@
     function onMsg(ev) {
       if (ev.source !== frame.contentWindow) return;
       var d = ev.data;
-      if (d && d.__wgConsole) addLog(d.text, d.isErr);
+      if (d && d.__wgConsole === true) addLog(d.text, !!d.isErr);
     }
+    if (WG.sandbox._msgHandler) {
+      window.removeEventListener("message", WG.sandbox._msgHandler);
+    }
+    WG.sandbox._msgHandler = onMsg;
     window.addEventListener("message", onMsg);
+
+    function buildDoc() {
+      var bridge = "<scr" + "ipt>(function(){" +
+        "var ol=console.log,sent=0;console.log=function(){if(sent>=120)return;sent++;var a=Array.prototype.slice.call(arguments).map(function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ').slice(0,2000);parent.postMessage({__wgConsole:true,text:a,isErr:false},'*');ol.apply(console,arguments);};" +
+        "window.onerror=function(m){if(sent>=120)return;sent++;parent.postMessage({__wgConsole:true,text:String(m).slice(0,2000),isErr:true},'*');};" +
+        "})();</scr" + "ipt>";
+      return "<!DOCTYPE html><html lang=\"az\"><head><meta charset=\"UTF-8\"><style>" +
+        cTa.value + "</style></head><body>" +
+        hTa.value + bridge + "<scr" + "ipt>" + jTa.value + "</scr" + "ipt></body></html>";
+    }
+
+    expBtn.addEventListener("click", function () {
+      var htmlOut = "<!DOCTYPE html>\n<html lang=\"az\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Sandbox Layihə</title>\n<style>\n" + cTa.value + "\n</style>\n</head>\n<body>\n" + hTa.value + "\n<script>\n" + jTa.value + "\n</script>\n</body>\n</html>";
+      try {
+        var blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "sandbox-layihe.html";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        addLog("Fayl yükləndi: sandbox-layihe.html", false);
+      } catch (e) { addLog("Yükləmə xətası: " + e.message, true); }
+    });
 
     var CHALLENGES = [
       { id: "w1", label: "Semantik HTML teqi işlət (<nav>, <main>, <article> və ya <form>)", test: function (h) { return /<(nav|main|article|section|form)\b/i.test(h); } },
@@ -143,14 +187,8 @@
 
     function run() {
       cOut.textContent = "";
-      var bridge = "<scr" + "ipt>(function(){" +
-        "var ol=console.log;console.log=function(){var a=Array.prototype.slice.call(arguments).map(function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ');parent.postMessage({__wgConsole:true,text:a,isErr:false},'*');ol.apply(console,arguments);};" +
-        "window.onerror=function(m){parent.postMessage({__wgConsole:true,text:String(m),isErr:true},'*');};" +
-        "})();</scr" + "ipt>";
-      var doc = "<!DOCTYPE html><html lang=\"az\"><head><meta charset=\"UTF-8\"><style>" +
-        cTa.value + "</style></head><body>" +
-        hTa.value + bridge + "<scr" + "ipt>" + jTa.value + "</scr" + "ipt></body></html>";
-      frame.setAttribute("srcdoc", doc);
+      msgCount = 0;
+      frame.setAttribute("srcdoc", buildDoc());
       renderChallenges();
     }
 
