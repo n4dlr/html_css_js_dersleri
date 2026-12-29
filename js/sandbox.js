@@ -125,9 +125,11 @@
     }
 
     function onMsg(ev) {
-      if (ev.source !== frame.contentWindow) return;
+      if (!frame || ev.source !== frame.contentWindow) return;
       var d = ev.data;
-      if (d && d.__wgConsole === true) addLog(d.text, !!d.isErr);
+      if (!d || typeof d !== "object" || d.__wgConsole !== true) return;
+      if (typeof d.text !== "string" && typeof d.text !== "number") return;
+      addLog(String(d.text), d.isErr === true);
     }
     if (WG.sandbox._msgHandler) {
       window.removeEventListener("message", WG.sandbox._msgHandler);
@@ -135,10 +137,14 @@
     WG.sandbox._msgHandler = onMsg;
     window.addEventListener("message", onMsg);
 
+    var MAX_DOC_BYTES = 100000;
     function buildDoc() {
       var bridge = "<scr" + "ipt>(function(){" +
-        "var ol=console.log,sent=0;console.log=function(){if(sent>=120)return;sent++;var a=Array.prototype.slice.call(arguments).map(function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ').slice(0,2000);parent.postMessage({__wgConsole:true,text:a,isErr:false},'*');ol.apply(console,arguments);};" +
-        "window.onerror=function(m){if(sent>=120)return;sent++;parent.postMessage({__wgConsole:true,text:String(m).slice(0,2000),isErr:true},'*');};" +
+        "var ol=console.log,oe=console.error,sent=0;" +
+        "function send(args,isErr){if(sent>=120)return;sent++;var a=Array.prototype.slice.call(args).map(function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ').slice(0,2000);parent.postMessage({__wgConsole:true,text:a,isErr:isErr},'*');}" +
+        "console.log=function(){send(arguments,false);ol.apply(console,arguments);};" +
+        "console.error=function(){send(arguments,true);oe.apply(console,arguments);};" +
+        "window.onerror=function(m){send([m],true);};" +
         "})();</scr" + "ipt>";
       return "<!DOCTYPE html><html lang=\"az\"><head><meta charset=\"UTF-8\"><style>" +
         cTa.value + "</style></head><body>" +
@@ -188,7 +194,19 @@
     function run() {
       cOut.textContent = "";
       msgCount = 0;
-      frame.setAttribute("srcdoc", buildDoc());
+      var doc = buildDoc();
+      if (doc.length > MAX_DOC_BYTES) {
+        addLog("Təhlükəsizlik limiti: sənəd çox böyükdür (" + doc.length + " > " + MAX_DOC_BYTES + " simvol).", true);
+        return;
+      }
+      /* Recreate iframe on every run to fully isolate old scripts/listeners/timers */
+      var freshFrame = document.createElement("iframe");
+      freshFrame.className = "sandbox-frame";
+      freshFrame.setAttribute("title", "Canlı HTML/CSS/JS önizləməsi");
+      freshFrame.setAttribute("sandbox", "allow-scripts");
+      freshFrame.setAttribute("srcdoc", doc);
+      if (frame && frame.parentNode) frame.parentNode.replaceChild(freshFrame, frame);
+      frame = freshFrame;
       renderChallenges();
     }
 
