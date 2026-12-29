@@ -126,6 +126,19 @@ cd html_css_js_dersleri
 
 ---
 
+## ✅ Test, CI və Sənədlər
+
+```bash
+node scripts/validate.js
+```
+
+- **Avtomatik CI:** `.github/workflows/ci.yml` hər `push` və `pull_request`-də sintaksis, link, təhlükəsizlik (`eval`/`new Function`/`innerHTML`), quiz bütövlüyü və qarışdırma məntiqini yoxlayır.
+- **Sandbox təkmilləşdirmələri:** **6 avtomatik tapşırıq**, `HTML yüklə` (standalone `.html` export), `message` listener cleanup (memory leak düzəlişi) və `postMessage` konsol limiti (100 sətir / 2000 simvol).
+- **Yaddaş:** `js/progress.js` — `SCHEMA_VERSION = 2`, `exportData()` / `importData()`, prototype-pollution qoruması və in-memory fallback.
+- **Əlavə sənədlər:** [AUDIT_REPORT.md](AUDIT_REPORT.md) · [TESTING.md](TESTING.md) · [SECURITY.md](SECURITY.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [CHANGELOG.md](CHANGELOG.md)
+
+---
+
 ## 🔗 Dərslik seriyası
 
 | Layihə | Mövzu | Həcmi |
